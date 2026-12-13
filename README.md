@@ -1,10 +1,6 @@
 # MSQ
 
-<!-- OWNER DESCRIPTION TEXT GOES HERE: the module owner will type/paste the
-     description of what this module is. The agent replaces this comment block
-     with that verbatim text. Everything below is written by the agent. -->
-
-_Placeholder — module description to be supplied by the owner._
+This is MSQ, a plugin for VCV rack. MSQ simple name but a complex generative melodic sequencer. I wanted to be able to generate interesting patterns over a full bar range And much like DSQ, I really struggled with this design, and only got it nailed down until recently. This plug in is the result of that design. It has been vibe-coded with AI, open code specifically. I am not a software developer and do not claim to be. If you are a user, then feel free to enjoy this plugin and report any bugs or errors that you find. And if you are a developer and feel you can make a meaningful contribution to this project, then please submit your contributions for review.
 
 A RackAccess-friendly generative melody sequencer for VCV Rack — the melodic
 sibling of DSQ. MSQ generates stored melody patterns of up to 64 steps (four
