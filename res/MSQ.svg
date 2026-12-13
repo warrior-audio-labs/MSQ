@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="142.24mm" height="139.5mm" viewBox="0 0 142.24 139.5">
+<rect width="142.24" height="139.5" fill="#1f1f1f"/>
+<rect x="0.5" y="0.5" width="141.24" height="138.5" fill="none" stroke="#666" stroke-width="0.5"/>
+<text x="71.12" y="8" font-family="Arial, sans-serif" font-size="5" fill="#f0f0f0" text-anchor="middle">MSQ</text>
+<text x="10" y="15" font-family="Arial, sans-serif" font-size="2.0" fill="#ccc" text-anchor="middle">CLK SRC</text>
+<text x="40" y="15" font-family="Arial, sans-serif" font-size="2.0" fill="#ccc" text-anchor="middle">BPM</text>
+<text x="70" y="15" font-family="Arial, sans-serif" font-size="2.0" fill="#ccc" text-anchor="middle">RUN</text>
+<text x="100" y="15" font-family="Arial, sans-serif" font-size="2.0" fill="#ccc" text-anchor="middle">RESET</text>
+<text x="10" y="33" font-family="Arial, sans-serif" font-size="2.0" fill="#ccc" text-anchor="middle">LEN</text>
+<text x="40" y="33" font-family="Arial, sans-serif" font-size="2.0" fill="#ccc" text-anchor="middle">DENS</text>
+<text x="70" y="33" font-family="Arial, sans-serif" font-size="2.0" fill="#ccc" text-anchor="middle">PROB</text>
+<text x="100" y="33" font-family="Arial, sans-serif" font-size="2.0" fill="#ccc" text-anchor="middle">GATE%</text>
+<text x="130" y="33" font-family="Arial, sans-serif" font-size="2.0" fill="#ccc" text-anchor="middle">SWING</text>
+<text x="10" y="51" font-family="Arial, sans-serif" font-size="2.0" fill="#ccc" text-anchor="middle">ROOT</text>
+<text x="40" y="51" font-family="Arial, sans-serif" font-size="2.0" fill="#ccc" text-anchor="middle">SCALE</text>
+<text x="70" y="51" font-family="Arial, sans-serif" font-size="2.0" fill="#ccc" text-anchor="middle">OCT MIN</text>
+<text x="100" y="51" font-family="Arial, sans-serif" font-size="2.0" fill="#ccc" text-anchor="middle">OCT MAX</text>
+<text x="130" y="51" font-family="Arial, sans-serif" font-size="2.0" fill="#ccc" text-anchor="middle">DIR</text>
+<text x="12" y="63" font-family="Arial, sans-serif" font-size="1.7" fill="#ccc" text-anchor="middle">TRANSFORM</text>
+<text x="32" y="63" font-family="Arial, sans-serif" font-size="1.7" fill="#ccc" text-anchor="middle">AMOUNT</text>
+<text x="52" y="63" font-family="Arial, sans-serif" font-size="1.7" fill="#ccc" text-anchor="middle">AUTO</text>
+<text x="72" y="63" font-family="Arial, sans-serif" font-size="1.7" fill="#ccc" text-anchor="middle">APPLY</text>
+<text x="92" y="63" font-family="Arial, sans-serif" font-size="1.7" fill="#ccc" text-anchor="middle">OPT 1</text>
+<text x="112" y="63" font-family="Arial, sans-serif" font-size="1.7" fill="#ccc" text-anchor="middle">OPT 2</text>
+<text x="132" y="63" font-family="Arial, sans-serif" font-size="1.7" fill="#ccc" text-anchor="middle">OPT 3</text>
+<text x="10" y="80" font-family="Arial, sans-serif" font-size="2.0" fill="#ccc" text-anchor="middle">GEN</text>
+<text x="40" y="80" font-family="Arial, sans-serif" font-size="2.0" fill="#ccc" text-anchor="middle">MUT</text>
+<text x="70" y="80" font-family="Arial, sans-serif" font-size="2.0" fill="#ccc" text-anchor="middle">CLR</text>
+<text x="100" y="80" font-family="Arial, sans-serif" font-size="2.0" fill="#ccc" text-anchor="middle">LOCK</text>
+<text x="130" y="80" font-family="Arial, sans-serif" font-size="2.0" fill="#ccc" text-anchor="middle">SHIFT</text>
+<text x="10" y="88" font-family="Arial, sans-serif" font-size="2.0" fill="#ccc" text-anchor="middle">CHANCE</text>
+<text x="40" y="88" font-family="Arial, sans-serif" font-size="2.0" fill="#ccc" text-anchor="middle">DEV</text>
+<text x="70" y="88" font-family="Arial, sans-serif" font-size="2.0" fill="#ccc" text-anchor="middle">AB</text>
+<text x="100" y="88" font-family="Arial, sans-serif" font-size="2.0" fill="#ccc" text-anchor="middle">TRNSP</text>
+<text x="130" y="88" font-family="Arial, sans-serif" font-size="2.0" fill="#ccc" text-anchor="middle">UNIT</text>
+<text x="70" y="96" font-family="Arial, sans-serif" font-size="2.0" fill="#ccc" text-anchor="middle">FILLS</text>
+<text x="100" y="96" font-family="Arial, sans-serif" font-size="2.0" fill="#ccc" text-anchor="middle">RHYTHM</text>
+<text x="130" y="96" font-family="Arial, sans-serif" font-size="2.0" fill="#ccc" text-anchor="middle">BARS</text>
+<text x="10" y="102" font-family="Arial, sans-serif" font-size="1.7" fill="#ccc" text-anchor="middle">CLK IN</text>
+<text x="40" y="102" font-family="Arial, sans-serif" font-size="1.7" fill="#ccc" text-anchor="middle">RST IN</text>
+<text x="70" y="102" font-family="Arial, sans-serif" font-size="1.7" fill="#ccc" text-anchor="middle">RUN IN</text>
+<text x="100" y="102" font-family="Arial, sans-serif" font-size="1.7" fill="#ccc" text-anchor="middle">DENS CV</text>
+<text x="126" y="102" font-family="Arial, sans-serif" font-size="1.7" fill="#ccc" text-anchor="middle">PROB CV</text>
+<text x="137" y="102" font-family="Arial, sans-serif" font-size="1.7" fill="#ccc" text-anchor="middle">TRIG</text>
+<text x="10" y="118" font-family="Arial, sans-serif" font-size="2.0" fill="#ccc" text-anchor="middle">PITCH</text>
+<text x="40" y="118" font-family="Arial, sans-serif" font-size="2.0" fill="#ccc" text-anchor="middle">GATE</text>
+<text x="70" y="118" font-family="Arial, sans-serif" font-size="2.0" fill="#ccc" text-anchor="middle">VEL</text>
+<text x="100" y="118" font-family="Arial, sans-serif" font-size="2.0" fill="#ccc" text-anchor="middle">EOC</text>
+</svg>

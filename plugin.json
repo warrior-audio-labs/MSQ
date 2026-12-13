@@ -1,0 +1,25 @@
+{
+  "slug": "MSQ",
+  "name": "MSQ",
+  "version": "2.0.0",
+  "license": "GPL-3.0-or-later",
+  "brand": "Warrior Audio Labs",
+  "author": "Warrior Audio Labs",
+  "authorEmail": "",
+  "authorUrl": "https://github.com/warrior-audio-labs",
+  "pluginUrl": "https://github.com/warrior-audio-labs/MSQ",
+  "manualUrl": "https://github.com/warrior-audio-labs/MSQ",
+  "sourceUrl": "https://github.com/warrior-audio-labs/MSQ",
+  "donateUrl": "",
+  "changelogUrl": "",
+  "modules": [
+    {
+      "slug": "MSQ",
+      "name": "MSQ",
+      "description": "Rack Access-friendly generative melody sequencer.",
+      "tags": [
+        "Sequencer"
+      ]
+    }
+  ]
+}
