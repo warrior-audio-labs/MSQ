@@ -33,6 +33,7 @@
 <text x="70" y="88" font-family="Arial, sans-serif" font-size="2.0" fill="#ccc" text-anchor="middle">AB</text>
 <text x="100" y="88" font-family="Arial, sans-serif" font-size="2.0" fill="#ccc" text-anchor="middle">TRNSP</text>
 <text x="130" y="88" font-family="Arial, sans-serif" font-size="2.0" fill="#ccc" text-anchor="middle">UNIT</text>
+<text x="10" y="96" font-family="Arial, sans-serif" font-size="2.0" fill="#ccc" text-anchor="middle">NL SCALE</text>
 <text x="70" y="96" font-family="Arial, sans-serif" font-size="2.0" fill="#ccc" text-anchor="middle">FILLS</text>
 <text x="100" y="96" font-family="Arial, sans-serif" font-size="2.0" fill="#ccc" text-anchor="middle">RHYTHM</text>
 <text x="130" y="96" font-family="Arial, sans-serif" font-size="2.0" fill="#ccc" text-anchor="middle">BARS</text>

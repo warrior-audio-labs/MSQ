@@ -126,6 +126,8 @@ struct MSQ : Module {
 		TRANSFORM_SEC1_PARAM,
 		TRANSFORM_SEC2_PARAM,
 		TRANSFORM_SEC3_PARAM,
+		// Note Length Scale (appended 2026-12-15 amendment, id at end only)
+		NOTE_LENGTH_SCALE_PARAM,
 		PARAMS_LEN
 	};
 	enum InputId {
@@ -173,6 +175,7 @@ struct MSQ : Module {
 	bool pingForward = true;
 	double phase = 0.0;
 	int gateSamplesRemaining = 0;
+	bool noteLengthOverrun = false; // context-menu setting: false = clamp to step, true = overrun into rests
 	int shiftBarCounter = 0;
 	int pendingGenerate = 0; // 1=generate,2=mutate,3=clear
 	float lastStepSeconds = 0.125f;
@@ -535,6 +538,8 @@ struct MSQ : Module {
 		paramQuantities[OCTAVE_MAX_PARAM]->snapEnabled = true;
 		configParam(GATE_LENGTH_PARAM, 1.f, 100.f, 50.f, "Gate Length", "%");
 		paramQuantities[GATE_LENGTH_PARAM]->snapEnabled = true;
+		configParam(NOTE_LENGTH_SCALE_PARAM, 10.f, 200.f, 100.f, "Note Length Scale", "%");
+		paramQuantities[NOTE_LENGTH_SCALE_PARAM]->snapEnabled = true;
 		configParam(SWING_PARAM, 0.f, 100.f, 0.f, "Swing", "%");
 		paramQuantities[SWING_PARAM]->snapEnabled = true;
 		configSwitch(DIRECTION_PARAM, 0.f, 3.f, 0.f, "Direction", {"Forward","Reverse","Ping-Pong","Random"});
@@ -899,6 +904,13 @@ struct MSQ : Module {
 			if (fire) {
 				float gateLenPct = s.gateLengthOverride >= 0.f ? clamp(s.gateLengthOverride, 0.02f, 1.f)
 					: clamp(params[GATE_LENGTH_PARAM].getValue(), 1.f, 100.f) / 100.f;
+				// Note Length Scale amendment: multiply effective length
+				// (incl. overrides); clamp mode caps at 100% of step,
+				// overrun mode may extend past the step (cut at next onset).
+				float nlScale = clamp(params[NOTE_LENGTH_SCALE_PARAM].getValue(), 10.f, 200.f) / 100.f;
+				float effGatePct = gateLenPct * nlScale;
+				if (!noteLengthOverrun) effGatePct = clamp(effGatePct, 0.02f, 1.f);
+				else effGatePct = clamp(effGatePct, 0.02f, 2.f);
 				float stepSeconds = (clockSource == 0) ? fallbackStepSeconds : lastStepSeconds;
 				int total = std::max(1, (int)std::round(stepSeconds * args.sampleRate));
 				int subs = s.arpCount > 1 ? s.arpCount : (s.chopParts > 1 ? s.chopParts : 1);
@@ -912,15 +924,15 @@ struct MSQ : Module {
 					subBaseMidi = s.note;
 					subChopMask = s.chopGapMask;
 					subChopVar = s.chopVariation;
-					subGateLen = gateLenPct;
+					subGateLen = clamp(effGatePct, 0.02f, 1.f);
 					for (int j = 0; j < 4; j++) subPitches[j] = s.arpPitches[j];
 					subMidi = subIsArp ? s.arpPitches[0] : s.note;
-					gateSamplesRemaining = std::max(1, (int) (subDurSamples * gateLenPct));
+					gateSamplesRemaining = std::max(1, (int) (subDurSamples * subGateLen));
 				} else {
-					gateSamplesRemaining = std::max(1, (int)std::round(total * gateLenPct));
+					gateSamplesRemaining = std::max(1, (int)std::round(total * effGatePct));
 				}
 			} else {
-				gateSamplesRemaining = 0;
+				if (!noteLengthOverrun) gateSamplesRemaining = 0;
 				subActive = false;
 			}
 		};
@@ -1009,6 +1021,7 @@ struct MSQ : Module {
 		json_object_set_new(rootJ, "playIndex", json_integer(playIndex));
 		json_object_set_new(rootJ, "pingForward", json_boolean(pingForward));
 		json_object_set_new(rootJ, "shiftBarCounter", json_integer(shiftBarCounter));
+		json_object_set_new(rootJ, "noteLengthOverrun", json_boolean(noteLengthOverrun));
 		json_t* stepsJ = json_array();
 		for (int i = 0; i < 64; i++) {
 			json_t* sJ = json_object();
@@ -1049,6 +1062,8 @@ struct MSQ : Module {
 		if (pf) pingForward = json_boolean_value(pf);
 		json_t* sb = json_object_get(rootJ, "shiftBarCounter");
 		if (sb) shiftBarCounter = std::max(0, (int)json_integer_value(sb));
+		json_t* nlo = json_object_get(rootJ, "noteLengthOverrun");
+		if (nlo) noteLengthOverrun = json_boolean_value(nlo);
 		json_t* stepsJ = json_object_get(rootJ, "steps");
 		if (stepsJ && json_is_array(stepsJ)) {
 			size_t n = std::min((size_t)64, json_array_size(stepsJ));
@@ -1155,6 +1170,7 @@ struct MSQWidget : ModuleWidget {
 		addParam(createParamCentered<CKSS>(mm2px(Vec(x5, 93)), module, MSQ::TRANSPOSE_UNIT_PARAM));
 
 		// Generation row (fills / rhythm / shift bars)
+		addParam(createParamCentered<RoundBlackKnob>(mm2px(Vec(x1, 101)), module, MSQ::NOTE_LENGTH_SCALE_PARAM));
 		addParam(createParamCentered<RoundBlackKnob>(mm2px(Vec(x3, 101)), module, MSQ::FILLS_PARAM));
 		addParam(createParamCentered<RoundBlackKnob>(mm2px(Vec(x4, 101)), module, MSQ::RHYTHM_MODE_PARAM));
 		addParam(createParamCentered<RoundBlackKnob>(mm2px(Vec(x5, 101)), module, MSQ::PATTERN_SHIFT_BARS_PARAM));
@@ -1182,6 +1198,8 @@ struct MSQWidget : ModuleWidget {
 		menu->addChild(createMenuItem("Mutate pattern", "", [=]() { if (!module->params[MSQ::PATTERN_LOCK_PARAM].getValue()) module->mutatePattern(); }));
 		menu->addChild(createMenuItem("Clear pattern", "", [=]() { if (!module->params[MSQ::PATTERN_LOCK_PARAM].getValue()) module->clearPattern(); }));
 		menu->addChild(createMenuItem("Undo last transformation", "", [=]() { module->undoTransform(); }));
+		menu->addChild(createMenuItem("Note Length Overrun: Clamp to Step", module->noteLengthOverrun ? "" : "✓", [=]() { module->noteLengthOverrun = false; }));
+		menu->addChild(createMenuItem("Note Length Overrun: Overrun into Rests", module->noteLengthOverrun ? "✓" : "", [=]() { module->noteLengthOverrun = true; }));
 	}
 };
 
